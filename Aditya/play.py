@@ -19,7 +19,7 @@ from pyrogram.types import (
     InlineKeyboardButton,
     InputMediaPhoto,
 )
-from pytgcalls.types.input_stream import AudioPiped, AudioQuality
+from pytgcalls.types.input_stream import AudioPiped
 from pytgcalls.exceptions import NoActiveGroupCall
 from pyrogram.raw import functions as raw_functions
 
