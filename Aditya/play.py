@@ -318,21 +318,6 @@ async def _edit_body(cq_message, text: str, reply_markup):
     return await cq_message.edit_text(text, reply_markup=reply_markup)
 
 
-# ---------------------------------------------------------------------------
-# VC join/leave event info
-# ---------------------------------------------------------------------------
-@call_py.on_update()
-async def on_call_update(client, update):
-    """Voice chat join/leave events ka info deta hai."""
-    try:
-        from pytgcalls.types import Update
-        if hasattr(update, "chat_id") and hasattr(update, "participants"):
-            chat_id = update.chat_id
-            if not q.is_playing(chat_id):
-                return
-    except Exception:
-        pass
-
 
 async def _announce_join(chat_id: int, user_name: str, user_id: int):
     """Jab koi VC join kare to info de."""
